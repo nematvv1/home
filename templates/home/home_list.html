@@ -1,0 +1,14 @@
+<h1>Uylar ro‘yxati</h1>
+<a href="{% url 'home_add' %}">➕ Uy qo‘shish</a>
+
+<hr>
+
+{% for home in homes %}
+    <h3>{{ home.title }} - {{ home.price }}$</h3>
+    <a href="{% url 'home_detail' home.id %}">Ko‘rish</a> |
+    <a href="{% url 'home_update' home.id %}">Tahrirlash</a> |
+    <a href="{% url 'home_delete' home.id %}">O‘chirish</a>
+    <hr>
+{% empty %}
+    <p>Uylar yo‘q</p>
+{% endfor %}

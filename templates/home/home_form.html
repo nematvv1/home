@@ -1,0 +1,9 @@
+<h1>Uy qo‘shish / yangilash</h1>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Saqlash</button>
+</form>
+
+<a href="{% url 'home_list' %}">Orqaga</a>
